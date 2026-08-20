@@ -2,7 +2,7 @@
 
 # 🎓 Amrita Attendance Intelligence
 
-**Smart attendance intelligence calculator & visualizer for Amrita Bengaluru students.**
+**Smart attendance intelligence calculator & visualizer for Amrita  students.**
 
 ![Manifest V3](https://img.shields.io/badge/Manifest-V3-brightgreen?style=for-the-badge&logo=googlechrome)
 ![Supported Browsers](https://img.shields.io/badge/Browsers-Chrome%20%7C%20Edge%20%7C%20Brave-blue?style=for-the-badge)
