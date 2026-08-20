@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amrita Attendance Intelligence — UI Preview</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="src/content/styles.css">
+  <style>
+    body {
+      background: #EEF0F8;
+      font-family: 'Inter', sans-serif;
+      padding: 20px;
+    }
+    .header-bar {
+      background: #BF0C4F;
+      color: white;
+      padding: 16px 24px;
+      border-radius: 10px 10px 0 0;
+      font-weight: 700;
+      font-size: 18px;
+    }
+    .card-custom {
+      border-radius: 10px;
+      box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+      border: none;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card-custom">
+      <div class="header-bar">
+        📊 Attendance Report — 2025-26 Even Sem (Preview)
+      </div>
+      <div class="card-body table-responsive p-0">
+        <table id="home_tab" class="table table-striped table-bordered mb-0">
+          <thead>
+            <tr>
+              <th>Sl No</th>
+              <th>Class Name</th>
+              <th>Course</th>
+              <th>Faculty</th>
+              <th>Total</th>
+              <th>Present</th>
+              <th>Duty Leave</th>
+              <th>Absent</th>
+              <th>Percentage</th>
+              <th>Medical</th>
+            </tr>
+            <tr><th>1</th><th>B.Tech..2024.R.ECE.2.23ECE285</th><th>23ECE285<br>Machine Learning Laboratory</th><th>Swaminadhan<br></th><th>30</th><th>28</th><th>0</th><th>2</th><th>93.33</th><th>0</th></tr>
+            <tr><th>2</th><th>B.Tech..2024.R.ECE.2.23ECE286</th><th>23ECE286<br>Circuits and Communication Lab</th><th>Susmitha Vekkot<br></th><th>32</th><th>26</th><th>4</th><th>6</th><th>93.75</th><th>0</th></tr>
+            <tr><th>3</th><th>B.Tech..2024.R.ECE.2.23ECE284</th><th>23ECE284<br>Microcontrollers &amp; Interfacing Lab</th><th>Sonali Agrawal<br></th><th>28</th><th>26</th><th>0</th><th>2</th><th>92.86</th><th>0</th></tr>
+            <tr><th>4</th><th>B.Tech..2024.R.ECE.2.23ECE216</th><th>23ECE216<br>Machine Learning</th><th>Vivek Venugopal<br></th><th>40</th><th>32</th><th>1</th><th>8</th><th>82.5</th><th>0</th></tr>
+            <tr><th>5</th><th>B.Tech..2024.R.ECE.2.23ECE215</th><th>23ECE215<br>Control Systems</th><th>Sarda<br></th><th>59</th><th>45</th><th>3</th><th>14</th><th>81.36</th><th>0</th></tr>
+            <tr><th>6</th><th>B.Tech..2024.R.ECE.2.23ECE213</th><th>23ECE213<br>Communication Theory</th><th>Manoj Kumar Panda<br></th><th>63</th><th>47</th><th>2</th><th>16</th><th>77.78</th><th>0</th></tr>
+            <tr><th>7</th><th>B.Tech..2024.R.ECE.2.23ECE212</th><th>23ECE212<br>Analog Electronics II</th><th>Vignesh V<br></th><th>40</th><th>31</th><th>2</th><th>9</th><th>82.5</th><th>0</th></tr>
+            <tr><th>8</th><th>B.Tech..2024.R.ECE.2.23ECE211</th><th>23ECE211<br>Microcontrollers &amp; Interfacing</th><th>Kaveri Hatti<br></th><th>51</th><th>40</th><th>0</th><th>11</th><th>78.43</th><th>0</th></tr>
+            <tr><th>9</th><th>B.Tech..2024.R.ECE.2.23ENV300</th><th>23ENV300<br>Environmental Science</th><th>Mohan Kumar T.M.<br></th><th>15</th><th>13</th><th>0</th><th>2</th><th>86.67</th><th>0</th></tr>
+            <tr><th>10</th><th>B.Tech..2024.R.ECE.2.23LSE211</th><th>23LSE211<br>Life Skills for Engineers II</th><th>K M SIVAKUMAR<br></th><th>46</th><th>33</th><th>8</th><th>13</th><th>89.13</th><th>0</th></tr>
+            <tr><th>11</th><th>B.Tech..Com.Re.ECE.28.23ECE203</th><th>23ECE203<br>Signal Processing II</th><th>Lalitha S<br></th><th>0</th><th>0</th><th>0</th><th>0</th><th class="bg-danger">0</th><th>0</th></tr>
+            <tr><th>12</th><th>B.Tech..2024.R.ECE.2.23LAW300</th><th>23LAW300<br>Indian Constitution</th><th>Ramesh T. K.<br></th><th>1</th><th>1</th><th>0</th><th>0</th><th>100</th><th>0</th></tr>
+            <tr><th>13</th><th>B.Tech..2024.R.ECE.2.22ADM211</th><th>22ADM211<br>Leadership from Ramayana</th><th>Tanashree Redij<br></th><th>16</th><th>12</th><th>2</th><th>4</th><th>87.5</th><th>0</th></tr>
+            <tr><th>14</th><th>B.Tech..Com.Re.ECE.20.23ECE202</th><th>23ECE202<br>Analog Electronics I</th><th>Gayathri R<br></th><th>34</th><th>26</th><th>0</th><th>8</th><th>76.47</th><th>0</th></tr>
+          </thead>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Load extension scripts in order -->
+  <script src="src/rules/amritaRules.js"></script>
+  <script src="src/calculator/attendanceEngine.js"></script>
+  <script src="src/content/domParser.js"></script>
+  <script src="src/content/pageInjector.js"></script>
+  <script>
+    // Simulate chrome.storage.sync for local testing
+    if (typeof chrome === 'undefined' || !chrome.storage) {
+      window.chrome = {
+        storage: {
+          sync: {
+            get: function(defaults, cb) { cb(defaults); }
+          }
+        }
+      };
+    }
+
+    // Run injection
+    (function() {
+      var Parser = window.AmritaExt.Parser;
+      var Injector = window.AmritaExt.Injector;
+      var table = Parser.findAttendanceTable();
+      if (!table) { console.error('Table not found!'); return; }
+
+      var rows = Parser.parseAttendanceRows(table);
+      console.log('Parsed ' + rows.length + ' rows');
+
+      var colCount = table.querySelector('tr').children.length;
+      var thresholds = [75, 80, 85, 90];
+
+      for (var i = 0; i < rows.length; i++) {
+        Injector.injectCardForRow(rows[i], thresholds, colCount);
+      }
+    })();
+  </script>
+</body>
+</html>

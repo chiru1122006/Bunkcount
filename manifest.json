@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Amrita Attendance Intelligence",
+  "version": "1.0.0",
+  "description": "Smart attendance calculator for Amrita Bengaluru students. See how many classes you can miss, what-if scenarios, and recovery paths — all directly on your attendance page.",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": [
+    "https://students.amrita.edu/*",
+    "https://timetable-registry.amrita.town/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://students.amrita.edu/client/class-attendance*"],
+      "js": [
+        "src/rules/amritaRules.js",
+        "src/calculator/attendanceEngine.js",
+        "src/content/domParser.js",
+        "src/content/pageInjector.js",
+        "src/timetable/timetableClient.js",
+        "src/content/index.js"
+      ],
+      "css": ["src/content/styles.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": "assets/icon.png"
+  },
+  "options_page": "options/options.html"
+}

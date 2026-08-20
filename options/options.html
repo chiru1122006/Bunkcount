@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amrita Ext Settings</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f5f5f7;
+      min-height: 100vh;
+      color: #1a1a2e;
+    }
+
+    .settings-container {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 40px 24px;
+    }
+
+    /* ---- Header ---- */
+    .settings-header {
+      margin-bottom: 32px;
+    }
+
+    .settings-header h1 {
+      font-size: 26px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 6px;
+    }
+
+    .settings-header p {
+      font-size: 14px;
+      color: #6b7280;
+      line-height: 1.5;
+    }
+
+    /* ---- Card sections ---- */
+    .settings-card {
+      background: white;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow:
+        0 1px 3px rgba(0, 0, 0, 0.04),
+        0 4px 12px rgba(0, 0, 0, 0.03);
+      border: 1px solid rgba(0, 0, 0, 0.04);
+    }
+
+    .settings-card-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #9ca3af;
+      margin-bottom: 16px;
+    }
+
+    /* ---- Threshold toggles ---- */
+    .threshold-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      margin: 6px 0;
+      border-radius: 12px;
+      background: #fafbfc;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .threshold-option:hover {
+      background: #f0f0ff;
+      border-color: #e0e0f5;
+    }
+
+    .threshold-option.active {
+      background: #f0f0ff;
+      border-color: #c7d2fe;
+    }
+
+    .threshold-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .threshold-value {
+      font-size: 16px;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .threshold-desc {
+      font-size: 12px;
+      color: #9ca3af;
+    }
+
+    /* ---- Toggle switch ---- */
+    .toggle-switch {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .toggle-slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: #d1d5db;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      border-radius: 100px;
+    }
+
+    .toggle-slider::before {
+      content: '';
+      position: absolute;
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background: white;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      border-radius: 50%;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+    }
+
+    .toggle-switch input:checked + .toggle-slider {
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    }
+
+    .toggle-switch input:checked + .toggle-slider::before {
+      transform: translateX(20px);
+    }
+
+    /* ---- Save button ---- */
+    .save-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.3);
+      letter-spacing: 0.3px;
+    }
+
+    .save-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+    }
+
+    .save-btn:active {
+      transform: translateY(0);
+      box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
+    }
+
+    /* ---- Toast notification ---- */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #111827;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ---- Info section ---- */
+    .info-section {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 12.5px;
+      color: #166534;
+      line-height: 1.6;
+    }
+
+    .info-section strong {
+      font-weight: 700;
+    }
+
+    /* ---- Dark Mode ---- */
+    @media (prefers-color-scheme: dark) {
+      body { background: #0f0f1a; color: #e5e7eb; }
+      .settings-card { background: #1a1a2e; border-color: rgba(255,255,255,0.06); box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+      .settings-card-title { color: #6b7280; }
+      .threshold-option { background: rgba(255,255,255,0.04); }
+      .threshold-option:hover { background: rgba(99,102,241,0.1); border-color: rgba(99,102,241,0.2); }
+      .threshold-option.active { background: rgba(99,102,241,0.15); border-color: rgba(99,102,241,0.3); }
+      .threshold-value { color: #f3f4f6; }
+      .threshold-desc { color: #6b7280; }
+      .toggle-slider { background: #374151; }
+      .info-section { background: rgba(22,101,52,0.15); border-color: rgba(34,197,94,0.2); color: #86efac; }
+    }
+  </style>
+</head>
+<body>
+  <div class="settings-container">
+    <div class="settings-header">
+      <h1>⚙ Extension Settings</h1>
+      <p>Customize which attendance targets appear on your cards.</p>
+    </div>
+
+    <div class="settings-card">
+      <div class="settings-card-title">Attendance Thresholds</div>
+
+      <label class="threshold-option" data-value="75">
+        <div class="threshold-info">
+          <span class="threshold-value">75%</span>
+          <span class="threshold-desc">Minimum required — below this you get FA grade</span>
+        </div>
+        <div class="toggle-switch">
+          <input type="checkbox" value="75">
+          <span class="toggle-slider"></span>
+        </div>
+      </label>
+
+      <label class="threshold-option" data-value="80">
+        <div class="threshold-info">
+          <span class="threshold-value">80%</span>
+          <span class="threshold-desc">Comfortable buffer above minimum</span>
+        </div>
+        <div class="toggle-switch">
+          <input type="checkbox" value="80">
+          <span class="toggle-slider"></span>
+        </div>
+      </label>
+
+      <label class="threshold-option" data-value="85">
+        <div class="threshold-info">
+          <span class="threshold-value">85%</span>
+          <span class="threshold-desc">Good attendance record</span>
+        </div>
+        <div class="toggle-switch">
+          <input type="checkbox" value="85">
+          <span class="toggle-slider"></span>
+        </div>
+      </label>
+
+      <label class="threshold-option" data-value="90">
+        <div class="threshold-info">
+          <span class="threshold-value">90%</span>
+          <span class="threshold-desc">Excellent attendance target</span>
+        </div>
+        <div class="toggle-switch">
+          <input type="checkbox" value="90">
+          <span class="toggle-slider"></span>
+        </div>
+      </label>
+    </div>
+
+    <button class="save-btn" id="save">
+      <span>💾</span>
+      <span>Save Settings</span>
+    </button>
+
+    <div style="height: 16px;"></div>
+
+    <div class="info-section">
+      <strong>💡 Tip:</strong> The 75% threshold is the official minimum for B.Tech at Amrita. We recommend always keeping it enabled to avoid FA grades.
+    </div>
+  </div>
+
+  <div class="toast" id="toast">
+    <span>✅</span>
+    <span>Settings saved successfully!</span>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>
