@@ -103,5 +103,5 @@ Bunkcount/
 
 ## 👨‍💻 Author & Credits
 
-Created with ❤️ by **Chiru**  
+Created with ❤️ for **attendance**  
 🔗 GitHub Profile: [https://github.com/chiru1122006/](https://github.com/chiru1122006/)
